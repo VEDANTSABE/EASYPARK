@@ -1,0 +1,59 @@
+/* ---------- Colours (light theme) and dark theme overrides ---------- */
+:root {
+  --bg: #f4f6f8; --card: #fff; --text: #111827; --muted: #6b7280;
+  --border: #e5e7eb; --accent: #0f766e; --accent-light: #ccfbf1;
+  --bad: #dc2626; --ok: #16a34a; --on-accent: #fff;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0b0f14; --card: #151b23; --text: #f3f4f6; --muted: #9ca3af;
+  --border: #263040; --accent: #2dd4bf; --accent-light: #12332f; --on-accent: #042f2a;
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 14px; }
+header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; background: var(--card); border-bottom: 1px solid var(--border); }
+.brand { font-size: 18px; color: var(--accent); }
+.spacer { flex: 1; }
+#user-bar { display: flex; gap: 8px; align-items: center; }
+.muted { color: var(--muted); font-size: 13px; }
+
+/* ---------- Form controls ---------- */
+button, select, input { font: inherit; color: var(--text); }
+input, select { width: 100%; padding: 9px 11px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
+label { display: block; margin: 8px 0 3px; font-size: 13px; color: var(--muted); }
+button, a.nav-btn { display: inline-block; padding: 9px 14px; border: 0; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; text-align: center; cursor: pointer; }
+button.ghost { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+button.danger { background: var(--bad); color: #fff; }
+
+/* ---------- Layout helpers ---------- */
+.card { margin-bottom: 10px; padding: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.row > * { flex: 1; min-width: 120px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { font-size: 24px; font-weight: 700; }
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; }
+.tabs button { background: var(--card); color: var(--text); border: 1px solid var(--border); white-space: nowrap; }
+.tabs button.active { background: var(--accent); color: var(--on-accent); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+td, th { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+
+/* ---------- Tags (small status labels) ---------- */
+.tag { display: inline-block; margin: 2px 3px 2px 0; padding: 2px 9px; border-radius: 99px; background: var(--accent-light); color: var(--accent); font-size: 12px; font-weight: 600; }
+.tag.ok { background: #dcfce7; color: var(--ok); }
+.tag.bad { background: #fee2e2; color: var(--bad); }
+
+/* ---------- Map ---------- */
+svg.map { width: 100%; height: auto; background: var(--accent-light); border: 1px solid var(--border); border-radius: 14px; }
+.marker { cursor: pointer; }
+.marker text { fill: #fff; font: 700 9px system-ui; text-anchor: middle; }
+
+/* ---------- Modal and toast ---------- */
+#modal { display: none; position: fixed; inset: 0; z-index: 9; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, .55); }
+#modal.show { display: flex; }
+.sheet { width: 100%; max-width: 520px; max-height: 92%; overflow: auto; padding: 16px; background: var(--card); border-radius: 20px 20px 0 0; }
+#toast { display: none; position: fixed; left: 50%; bottom: 20px; z-index: 20; max-width: 90%; padding: 10px 16px; transform: translateX(-50%); background: var(--text); color: var(--bg); border-radius: 12px; }
